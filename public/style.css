@@ -13,19 +13,126 @@ body {
   background-color: #e9edef;
   color: #111b21;
   min-height: 100vh;
-  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
 }
 
 h1 {
   text-align: center;
   color: #128c7e;
-  margin-bottom: 30px;
-  font-size: 36px;
+  margin-bottom: 12px;
+  font-size: 34px;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+code {
+  background-color: #eef3f5;
+  color: #075e54;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
 
 /* =========================================================
-   COMMON BUTTON
+   HEADER & NAVIGATION
+========================================================= */
+
+.site-header {
+  background-color: #075e54;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.brand-icon {
+  font-size: 22px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  color: #e0f2f1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.nav-cta {
+  background-color: #25d366;
+  color: #ffffff;
+}
+
+.nav-cta:hover,
+.nav-cta.active {
+  background-color: #20bd5a;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: transparent;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   COMMON BUTTONS & PAGE HEADER
 ========================================================= */
 
 button {
@@ -36,24 +143,213 @@ button {
   transition: 0.2s ease;
 }
 
+.page-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.page-subtitle {
+  color: #54656f;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #25d366;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #20bd5a;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #128c7e;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #0d7468;
+  transform: translateY(-1px);
+}
 
 /* =========================================================
-   HOME / INDEX PAGE
+   HOME / ROOT PAGE
 ========================================================= */
 
-/* Create New Chat button */
-
-body > form.create-chat-form {
+.hero {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 40px 28px;
   text-align: center;
-  margin-bottom: 30px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-top: 5px solid #25d366;
+  margin-bottom: 36px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: #d9fdd3;
+  color: #075e54;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  color: #54656f;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.info-section {
+  margin-bottom: 36px;
+}
+
+.section-title {
+  text-align: center;
+  color: #075e54;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #54656f;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 18px;
+}
+
+.info-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #128c7e;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-step {
+  font-size: 13px;
+  font-weight: bold;
+  color: #25d366;
+}
+
+.info-card h3 {
+  font-size: 18px;
+  color: #111b21;
+}
+
+.info-card p {
+  font-size: 14px;
+  color: #54656f;
+  flex: 1;
+}
+
+.card-link {
+  font-size: 14px;
+  font-weight: bold;
+  color: #128c7e;
+  margin-top: 4px;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.about-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.about-text p {
+  color: #3b4a54;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.feature-list {
+  padding-left: 20px;
+  color: #3b4a54;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tech-stack h3 {
+  font-size: 17px;
+  color: #075e54;
+  margin-bottom: 12px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-tag {
+  background-color: #e9edef;
+  color: #111b21;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   CHATS LIST PAGE
+========================================================= */
+
+.create-chat-form {
+  text-align: center;
 }
 
 .create-chat-form button {
   background-color: #25d366;
   color: white;
-  padding: 12px 22px;
+  padding: 12px 24px;
   border-radius: 25px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .create-chat-form button:hover {
@@ -61,350 +357,338 @@ body > form.create-chat-form {
   transform: translateY(-2px);
 }
 
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
 
-/* =========================================================
-   CHAT BOX
-========================================================= */
+.empty-state {
+  background-color: #ffffff;
+  padding: 32px 24px;
+  border-radius: 12px;
+  text-align: center;
+  width: 100%;
+  max-width: 650px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.empty-state p {
+  color: #54656f;
+  margin-bottom: 16px;
+}
 
 .chatbox {
-  width: 90%;
+  width: 100%;
   max-width: 650px;
-  margin: 0 auto 20px auto;
-
   background-color: #ffffff;
   border-radius: 12px;
   padding: 20px;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border-left: 5px solid #25d366;
-
   transition: 0.2s ease;
 }
 
 .chatbox:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
   transform: translateY(-2px);
 }
 
-
-/* Chat text */
-
-.chatbox p {
-  margin-bottom: 12px;
-  font-size: 16px;
-  line-height: 1.5;
+.chat-parties {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  color: #111b21;
 }
-
-
-/* Message */
 
 .message {
   background-color: #d9fdd3;
   padding: 12px 15px;
   border-radius: 8px;
-
   color: #111b21;
   font-weight: 500;
-
-  margin: 15px 0;
+  margin: 14px 0;
+  word-wrap: break-word;
 }
 
-
-/* Time and Date */
-
-.chatbox p:nth-of-type(4),
-.chatbox p:nth-of-type(5) {
+.chat-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   color: #667781;
-  font-size: 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
 }
 
-
-/* =========================================================
-   EDIT BUTTON
-========================================================= */
-
-.chatbox form[action*="/edit"] {
-  display: inline-block;
-  margin-top: 5px;
+.chat-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.chatbox form[action*="/edit"] button {
+.btn-edit {
   background-color: #128c7e;
   color: white;
-
-  padding: 8px 15px;
+  padding: 8px 16px;
   border-radius: 6px;
   font-size: 14px;
 }
 
-.chatbox form[action*="/edit"] button:hover {
+.btn-edit:hover {
   background-color: #0d7468;
 }
 
-
-/* =========================================================
-   DELETE BUTTON
-========================================================= */
-
-.chatbox form[action*="DELETE"] {
-  display: inline-block;
-  margin-top: 10px;
-}
-
-.chatbox form[action*="DELETE"] button {
+.btn-delete {
   background-color: #e53935;
   color: white;
-
-  padding: 8px 15px;
+  padding: 8px 16px;
   border-radius: 6px;
   font-size: 14px;
 }
 
-.chatbox form[action*="DELETE"] button:hover {
+.btn-delete:hover {
   background-color: #c62828;
 }
 
-
 /* =========================================================
-   NEW CHAT PAGE
+   NEW & EDIT CHAT FORMS
 ========================================================= */
 
-.newchatbox {
-  width: 90%;
+.newchatbox,
+.editchatbox {
+  width: 100%;
   max-width: 550px;
-
   margin: 0 auto;
-
   background-color: #ffffff;
-
-  padding: 30px;
-
+  padding: 28px;
   border-radius: 14px;
-
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
-
-  border-top: 5px solid #25d366;
-
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-
-  gap: 15px;
+  gap: 16px;
 }
 
+.newchatbox {
+  border-top: 5px solid #25d366;
+}
 
-/* New chat inputs */
+.editchatbox {
+  border-top: 5px solid #128c7e;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #3b4a54;
+}
 
 .newchatbox input,
-.newchatbox textarea {
+.newchatbox textarea,
+.editchatbox input,
+.editchatbox textarea {
   width: 100%;
-
   padding: 12px 14px;
-
   border: 1px solid #ccd0d5;
-
   border-radius: 8px;
-
   font-size: 15px;
-
   font-family: Arial, Helvetica, sans-serif;
-
   outline: none;
-
   background-color: #f8f9fa;
-
   transition: 0.2s ease;
 }
-
-
-/* Input focus */
 
 .newchatbox input:focus,
 .newchatbox textarea:focus {
   border-color: #25d366;
-
   background-color: #ffffff;
-
   box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.15);
 }
-
-
-/* Message textarea */
-
-.newchatbox textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-
-/* New Chat button */
-
-.newchatbox button {
-  background-color: #25d366;
-
-  color: white;
-
-  padding: 12px 20px;
-
-  border-radius: 8px;
-
-  font-size: 16px;
-}
-
-.newchatbox button:hover {
-  background-color: #128c7e;
-
-  transform: translateY(-1px);
-}
-
-
-/* =========================================================
-   EDIT CHAT PAGE
-========================================================= */
-
-.editchatbox {
-  width: 90%;
-  max-width: 550px;
-
-  margin: 0 auto;
-
-  background-color: #ffffff;
-
-  padding: 30px;
-
-  border-radius: 14px;
-
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
-
-  border-top: 5px solid #128c7e;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 15px;
-}
-
-
-/* Edit inputs */
-
-.editchatbox input,
-.editchatbox textarea {
-  width: 100%;
-
-  padding: 12px 14px;
-
-  border: 1px solid #ccd0d5;
-
-  border-radius: 8px;
-
-  font-size: 15px;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  outline: none;
-
-  background-color: #f8f9fa;
-
-  transition: 0.2s ease;
-}
-
-
-/* Edit input focus */
 
 .editchatbox input:focus,
 .editchatbox textarea:focus {
   border-color: #128c7e;
-
   background-color: #ffffff;
-
   box-shadow: 0 0 0 2px rgba(18, 140, 126, 0.15);
 }
 
-
-/* Edit textarea */
-
+.newchatbox textarea,
 .editchatbox textarea {
-  min-height: 130px;
+  min-height: 120px;
   resize: vertical;
 }
 
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
 
-/* Change button */
+.newchatbox button {
+  background-color: #25d366;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.newchatbox button:hover {
+  background-color: #128c7e;
+}
 
 .editchatbox button {
   background-color: #128c7e;
-
   color: white;
-
-  padding: 12px 20px;
-
+  padding: 12px 22px;
   border-radius: 8px;
-
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .editchatbox button:hover {
   background-color: #0d7468;
-
-  transform: translateY(-1px);
 }
 
+.btn-cancel {
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #54656f;
+  background-color: #e9edef;
+}
+
+.btn-cancel:hover {
+  background-color: #dce2e6;
+}
 
 /* =========================================================
-   MOBILE RESPONSIVE
+   FOOTER
 ========================================================= */
 
-@media (max-width: 600px) {
+.site-footer {
+  background-color: #0b141a;
+  color: #aebac1;
+  margin-top: auto;
+}
 
-  body {
-    padding: 25px 10px;
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 26px 20px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-brand strong {
+  color: #ffffff;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  max-width: 420px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #25d366;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 12px;
+  color: #8696a0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+@media (max-width: 768px) {
+  .about-box {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .nav-link {
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 22px 14px 36px;
   }
 
   h1 {
-    font-size: 28px;
-    margin-bottom: 25px;
+    font-size: 26px;
   }
 
-
-  /* Chat box */
-
-  .chatbox {
-    width: 100%;
-    padding: 15px;
+  .hero {
+    padding: 28px 18px;
   }
 
-  .chatbox p {
-    font-size: 14px;
-  }
-
-
-  /* Create button */
-
-  .create-chat-form button {
-    font-size: 14px;
-    padding: 10px 18px;
-  }
-
-
-  /* New Chat */
-
+  .chatbox,
   .newchatbox,
   .editchatbox {
-    width: 100%;
-    padding: 20px;
+    padding: 18px;
   }
 
-
-  .newchatbox input,
-  .newchatbox textarea,
-  .editchatbox input,
-  .editchatbox textarea {
-    font-size: 14px;
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-
-  .newchatbox button,
-  .editchatbox button {
-    font-size: 14px;
+  .form-actions button,
+  .btn-cancel {
+    text-align: center;
   }
 }

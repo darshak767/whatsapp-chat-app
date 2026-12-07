@@ -1,0 +1,82 @@
+<%- include("partials/header.ejs", { pageTitle: "Home | WhatsApp Chat App", activePage: "home" }) %>
+
+<section class="hero">
+  <div class="hero-badge">Full-Stack CRUD Web Application</div>
+  <h1>Welcome to WhatsApp Chat App</h1>
+  <p class="hero-subtitle">
+    A clean, responsive messaging feed built with Node.js, Express, MongoDB, and EJS.
+    Create, read, update, and delete chats with real-time database persistence.
+  </p>
+  <div class="hero-actions">
+    <a href="/chats" class="btn btn-primary">View All Chats</a>
+    <a href="/chats/new" class="btn btn-secondary">+ Create New Chat</a>
+  </div>
+</section>
+
+<section class="info-section">
+  <h2 class="section-title">How to Navigate the Site</h2>
+  <p class="section-subtitle">Use the header menu or the quick links below to explore all features.</p>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <div class="card-step">01</div>
+      <h3>Home Overview</h3>
+      <p>You are here (<code>/</code>). Learn how the application works, its architecture, and how to navigate between pages.</p>
+      <a href="/" class="card-link">Current Page &rarr;</a>
+    </div>
+
+    <div class="info-card">
+      <div class="card-step">02</div>
+      <h3>View All Chats</h3>
+      <p>Visit <code>/chats</code> to see all stored conversations with sender, recipient, message bubble, date, and time.</p>
+      <a href="/chats" class="card-link">Open Chats &rarr;</a>
+    </div>
+
+    <div class="info-card">
+      <div class="card-step">03</div>
+      <h3>Create a New Chat</h3>
+      <p>Go to <code>/chats/new</code> to compose a new message by adding a sender name, message text, and receiver.</p>
+      <a href="/chats/new" class="card-link">Write a Message &rarr;</a>
+    </div>
+
+    <div class="info-card">
+      <div class="card-step">04</div>
+      <h3>Edit &amp; Delete</h3>
+      <p>On any chat card, click <strong>Edit Post</strong> to update details or <strong>Delete Post</strong> to remove it permanently.</p>
+      <a href="/chats" class="card-link">Manage Chats &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="info-section about-section">
+  <h2 class="section-title">About This Project</h2>
+  <div class="about-box">
+    <div class="about-text">
+      <p>
+        This project demonstrates a complete <strong>RESTful CRUD</strong> workflow using server-side rendering
+        and a NoSQL database. HTML forms handle <code>GET</code>, <code>POST</code>, <code>PUT</code>, and
+        <code>DELETE</code> operations cleanly via <code>method-override</code>.
+      </p>
+      <ul class="feature-list">
+        <li>RESTful routing for viewing, creating, editing, and deleting chats</li>
+        <li>MongoDB &amp; Mongoose schema validation with automatic timestamps</li>
+        <li>Responsive layout designed for desktop, tablet, and mobile screens</li>
+      </ul>
+    </div>
+
+    <div class="tech-stack">
+      <h3>Tech Stack</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Express.js</span>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">Mongoose</span>
+        <span class="tech-tag">EJS</span>
+        <span class="tech-tag">Method-Override</span>
+        <span class="tech-tag">Responsive CSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer.ejs") %>

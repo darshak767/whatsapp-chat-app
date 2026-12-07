@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'WhatsApp Chat App' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">💬</span>
+        <span class="brand-text">WhatsApp Chat App</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="/" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">Home</a>
+        <a href="/chats" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'chats' ? 'active' : '' %>">All Chats</a>
+        <a href="/chats/new" class="nav-link nav-cta <%= typeof activePage !== 'undefined' && activePage === 'new' ? 'active' : '' %>">+ New Chat</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">

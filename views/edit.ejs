@@ -1,22 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include("partials/header.ejs", { pageTitle: "Edit Chat | WhatsApp Chat App", activePage: "chats" }) %>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Chat</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
+<section class="page-header">
+  <h1>Edit Chat</h1>
+  <p class="page-subtitle">Update sender, message, or recipient details.</p>
+</section>
 
-<body>
-  <h1>Edit New Chat...</h1>
+<form class="editchatbox" method="POST" action="/chats/<%= chats._id %>?_method=PUT">
+  <div class="form-group">
+    <label for="from">From</label>
+    <input id="from" type="text" name="from" value="<%= chats.from %>" required>
+  </div>
 
-  <form class="editchatbox" method="POST" action="/chats/<%= chats._id %>?_method=PUT">
-    <input type="text" name="from" value="<%= chats.from %>">
-    <textarea name="message"><%= chats.message %></textarea>
-    <input type="text" name="to" value="<%= chats.to %>">
-    <button type="submit">Change</button>
-  </form>
-</body>
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" maxlength="50" required><%= chats.message %></textarea>
+  </div>
 
-</html>
+  <div class="form-group">
+    <label for="to">To</label>
+    <input id="to" type="text" name="to" value="<%= chats.to %>" required>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit">Save Changes</button>
+    <a href="/chats" class="btn-cancel">Cancel</a>
+  </div>
+</form>
+
+<%- include("partials/footer.ejs") %>

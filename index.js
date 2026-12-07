@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
@@ -5,98 +6,118 @@ const app = express();
 const chat = require("./models/chat.js");
 const methodoverride = require("method-override");
 
+const PORT = process.env.PORT || 8000;
+const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/Whatsapp";
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodoverride("_method"));
 
-//call the main function for connect database
+// Call the main function to connect database
 main()
-  .then(console.log("Connection build sucessfully."))
+  .then(() => {
+    console.log("Connection built successfully.");
+  })
   .catch((err) => console.log(err));
 
-//connecting database function
+// Connecting database function
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/Whatsapp");
+  await mongoose.connect(MONGO_URL);
 }
 
-//chats url for the all chats
-app.get("/chats", async (req, res) => {
-  let chats = await chat.find();
-  res.render("index.ejs", { chats });
-});
-
-//starting page
+// Root route - Landing & navigation guide
 app.get("/", (req, res) => {
-  res.send("Root is working!!");
-  console.log("root working!!");
+  res.render("home.ejs");
 });
 
-//New Route
+// Chats URL for all chats
+app.get("/chats", async (req, res) => {
+  try {
+    let chats = await chat.find().sort({ created_at: -1 });
+    res.render("index.ejs", { chats });
+  } catch (err) {
+    console.log(err);
+    res.status(500).send("Unable to load chats.");
+  }
+});
+
+// New Route
 app.get("/chats/new", (req, res) => {
   res.render("new.ejs");
 });
 
-//create Route
+// Create Route
 app.post("/chats", async (req, res) => {
-  let { from, message, to } = req.body;
-  let newchat = new chat({
-    from: from,
-    to: to,
-    message: message,
-  });
-
-  await newchat
-    .save()
-    .then((res) => {
-      //if we use then it means it's working automatically.
-      console.log("Chat Save sucessfully");
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-  res.redirect("/chats");
-});
-
-//Edit Routes
-app.get("/chats/:id/edit", async (req, res) => {
-  let { id } = req.params;
-
-  let chats = await chat.findById(id);
-
-  res.render("edit.ejs", { chats });
-});
-
-app.put("/chats/:id", async (req, res) => {
-  let { id } = req.params;
-
-  let { from, message, to } = req.body;
-
-  let updatedchat = await chat.findByIdAndUpdate(
-    id,
-    {
+  try {
+    let { from, message, to } = req.body;
+    let newchat = new chat({
       from: from,
-      message: message,
       to: to,
-    },
-    { new: true },
-  );
+      message: message,
+    });
 
-  res.redirect("/chats");
+    await newchat.save();
+    console.log("Chat saved successfully");
+    res.redirect("/chats");
+  } catch (err) {
+    console.log(err);
+    res.status(400).send("Error saving chat. Please check all fields.");
+  }
 });
 
-//destroy routes
+// Edit Route
+app.get("/chats/:id/edit", async (req, res) => {
+  try {
+    let { id } = req.params;
+    let chats = await chat.findById(id);
+    if (!chats) {
+      return res.status(404).send("Chat not found.");
+    }
+    res.render("edit.ejs", { chats });
+  } catch (err) {
+    console.log(err);
+    res.status(400).send("Invalid chat ID.");
+  }
+});
+
+// Update Route
+app.put("/chats/:id", async (req, res) => {
+  try {
+    let { id } = req.params;
+    let { from, message, to } = req.body;
+
+    await chat.findByIdAndUpdate(
+      id,
+      {
+        from: from,
+        message: message,
+        to: to,
+      },
+      { new: true, runValidators: true }
+    );
+
+    res.redirect("/chats");
+  } catch (err) {
+    console.log(err);
+    res.status(400).send("Error updating chat.");
+  }
+});
+
+// Destroy Route
 app.delete("/chats/:id", async (req, res) => {
-  let { id } = req.params;
-
-  let deletechat = await chat.findByIdAndDelete(id);
-
-  console.log(deletechat);
-
-  res.redirect("/chats");
+  try {
+    let { id } = req.params;
+    let deletechat = await chat.findByIdAndDelete(id);
+    console.log(deletechat);
+    res.redirect("/chats");
+  } catch (err) {
+    console.log(err);
+    res.status(400).send("Error deleting chat.");
+  }
 });
 
-app.listen(8000, () => {
-  console.log("Server is listing on port 8000");
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}`);
 });

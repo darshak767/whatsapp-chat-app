@@ -1,19 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Write new Chat</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <h1>Write New Chat...</h1>
+<%- include("partials/header.ejs", { pageTitle: "New Chat | WhatsApp Chat App", activePage: "new" }) %>
 
-  <form class="newchatbox" method="post" action="/chats">
-    <input placeholder="who are you?" name="from" class="inputbox">
-    <textarea name="message" placeholder="Write Your Message here.."></textarea>
-    <input placeholder="Add Reciver name" name="to" class="inputbox">
+<section class="page-header">
+  <h1>Write New Chat</h1>
+  <p class="page-subtitle">Send a new message to any recipient (up to 50 characters).</p>
+</section>
+
+<form class="newchatbox" method="post" action="/chats">
+  <div class="form-group">
+    <label for="from">From</label>
+    <input id="from" placeholder="Who are you?" name="from" class="inputbox" required>
+  </div>
+
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." maxlength="50" required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="to">To</label>
+    <input id="to" placeholder="Add receiver name" name="to" class="inputbox" required>
+  </div>
+
+  <div class="form-actions">
     <button type="submit">Create Chat</button>
-  </form>
-</body>
-</html>
+    <a href="/chats" class="btn-cancel">Cancel</a>
+  </div>
+</form>
+
+<%- include("partials/footer.ejs") %>

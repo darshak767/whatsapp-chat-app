@@ -1,38 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include("partials/header.ejs", { pageTitle: "All Chats | WhatsApp Chat App", activePage: "chats" }) %>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Whatsapp App</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-
-<body>
-  <h1>Whatsapp App</h1>
+<section class="page-header">
+  <h1>All Chats</h1>
+  <p class="page-subtitle">Browse, edit, or delete saved conversations.</p>
   <form method="get" action="/chats/new" class="create-chat-form">
-    <button type="submit">Create New Chat</button>
+    <button type="submit">+ Create New Chat</button>
   </form>
+</section>
 
-  <% for(let chat of chats) { %>
-    <div class="chatbox">
-      <p>From : <%= chat.from %>
-      </p>
-      <p class="message">Message : <%= chat.message %>
-      </p>
-      <form method="get" action="/chats/<%= chat.id %>/edit">
-        <button type="submit">Edit Post</button>
-      </form>
-      <p>Recieved By : <%= chat.to %>
-      </p>
-      <p>Time : <%= (chat.created_at.toString()).split(" ")[4] %></p>
-      <p>Date : <%= (chat.created_at.toString()).split(" ").slice(0, 4).join(" ") %></p>
-      <form method="post" action="/chats/<%= chat.id %>?_method=DELETE">
-          <button type="submit">Delete Post</button>
-          </form>
+<section class="chat-list">
+  <% if (chats.length === 0) { %>
+    <div class="empty-state">
+      <p>No chats found yet. Start by creating your first message!</p>
+      <a href="/chats/new" class="btn btn-primary">Create New Chat</a>
     </div>
-    <% } %>
+  <% } %>
 
-</body>
+  <% for (let chat of chats) { %>
+    <article class="chatbox">
+      <div class="chat-parties">
+        <span><strong>From:</strong> <%= chat.from %></span>
+        <span><strong>To:</strong> <%= chat.to %></span>
+      </div>
 
-</html>
+      <p class="message"><%= chat.message %></p>
+
+      <div class="chat-meta">
+        <span>Time: <%= chat.created_at.toString().split(" ")[4] %></span>
+        <span>Date: <%= chat.created_at.toString().split(" ").slice(0, 4).join(" ") %></span>
+      </div>
+
+      <div class="chat-actions">
+        <form method="get" action="/chats/<%= chat.id %>/edit">
+          <button type="submit" class="btn-edit">Edit Post</button>
+        </form>
+        <form method="post" action="/chats/<%= chat.id %>?_method=DELETE" onsubmit="return confirm('Delete this chat?');">
+          <button type="submit" class="btn-delete">Delete Post</button>
+        </form>
+      </div>
+    </article>
+  <% } %>
+</section>
+
+<%- include("partials/footer.ejs") %>
